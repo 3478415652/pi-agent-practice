@@ -1,0 +1,67 @@
+%% 实践课2 模块层级与依赖关系图
+%% 箭头方向：使用方 -> 被依赖方
+%% 实线：dependencies 声明的直接运行时内部依赖
+%% 可选 peer 依赖与 devDependencies 不计入本图
+flowchart LR
+    subgraph L4[编排与入口层]
+        coding-agent[coding-agent]
+        agent[agent]
+    end
+
+    subgraph L3[能力层]
+        ai[ai]
+        durable[durable]
+        env[env]
+    end
+
+    subgraph L2[基础运行时层]
+        chord[chord]
+        tui[tui]
+        codemode[codemode]
+        mcp[mcp]
+    end
+
+    subgraph L1[基础层]
+        schema[schema]
+        telemetry[telemetry]
+    end
+
+    coding-agent --> agent
+    coding-agent --> ai
+    coding-agent --> codemode
+    coding-agent --> mcp
+    coding-agent --> tui
+
+    agent --> ai
+    agent --> schema
+
+    durable --> chord
+    durable --> ai
+    durable --> codemode
+    durable --> schema
+    durable --> telemetry
+
+    env --> durable
+    env --> chord
+
+    ai --> schema
+    ai --> telemetry
+
+    chord --> schema
+    chord --> telemetry
+
+    classDef base fill:#f4f8f5,stroke:#5e8b76,color:#22332b,stroke-width:1.2px;
+    classDef runtime fill:#f7f9f8,stroke:#7ba393,color:#22332b,stroke-width:1.2px;
+    classDef ability fill:#f6f4ef,stroke:#9aa886,color:#33301f,stroke-width:1.2px;
+    classDef entry fill:#f3f6f4,stroke:#4f7d68,color:#1f2f27,stroke-width:1.4px;
+    class schema,telemetry base;
+    class chord,tui,codemode,mcp runtime;
+    class ai,durable,env ability;
+    class agent,coding-agent entry;
+
+    style L1 fill:#ffffff,stroke:#cfe0d7,color:#22332b;
+    style L2 fill:#ffffff,stroke:#cfe0d7,color:#22332b;
+    style L3 fill:#ffffff,stroke:#cfe0d7,color:#22332b;
+    style L4 fill:#ffffff,stroke:#cfe0d7,color:#22332b;
+
+    linkStyle default stroke:#8aa69a,stroke-width:1px;

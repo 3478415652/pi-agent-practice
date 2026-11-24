@@ -59,7 +59,7 @@ pi
 
 ### 2.4 任务四 A：使用 @ 引用代码文件（S4）
 
-练习文件 `pi-test/hello.py`：
+练习文件 `practice-01/pi-test/hello.py`：
 
 ```python
 def add(a, b):
@@ -71,7 +71,7 @@ print(add(2, 3))
 在 `pi-test` 目录启动 Pi，并用官方支持的命令行 `@文件` 形式引用：
 
 ```powershell
-cd D:\project\git\pi-agent-practice\pi-test
+cd D:\project\git\pi-agent-practice\practice-01\pi-test
 pi "@hello.py"
 ```
 
