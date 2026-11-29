@@ -4,6 +4,7 @@
 - **实践课2 报告**：`practice-02/report.md`
 - **实践课3 报告**：`practice-03/report.md`
 - **实践课4 报告**：`practice-04/report.md`
+- **实践课5 报告**：`practice-05/report.md`
 - **仓库地址**：[https://github.com/3478415652/pi-agent-practice](https://github.com/3478415652/pi-agent-practice)
 
 ## 项目简介
@@ -14,6 +15,7 @@
 - **实践课2：组织建仓与源码阅读**。从小组组织仓库 clone 课程源码，核对来源与版本，分析 `packages/` 下 11 个模块的功能、构建产物与内部依赖，绘制模块层级与依赖关系图。
 - **实践课3：源码安装与编译**。在本地源码仓库检查 Node/npm/Git 版本，阅读根配置确认安装与编译依据，安装依赖、本地编译并验证 CLI 产物，最后通过 `pi-test.bat` 跑通一次本地源码会话。
 - **实践课4：模型调用与运行流程**。在 `agent-loop.ts` 加两行 `[P4]` 日志并重新编译，启动编译产物后对比“直接问答”与“读取文件”两次会话，观察模型调用轮次与工具结果进入上下文的顺序。
+- **实践课5：源码泛读与功能定位**。用一次读取 `handoff.txt` 的交互还原从输入入口到模型请求、工具执行、回复渲染的调用链，再对比 `-c` 恢复会话与 `/new` 新建会话时，发给模型的上下文有什么不同。
 
 ## 目录结构
 
@@ -34,6 +36,9 @@ pi-agent-practice/
 ├── practice-04/       # 实践课4：模型调用与运行流程
 │   ├── report.md      # 两行日志改动、A/B 会话对比与调用链路
 │   └── assets/        # 8 张截图
+├── practice-05/       # 实践课5：源码泛读与功能定位
+│   ├── report.md      # 单轮工具调用时序图、会话恢复与新建对照
+│   └── assets/        # 4 张截图
 ├── .pi/
 │   └── skills/
 │       └── pptx/       # 选做任务安装的 PPT Skill（SKILL.md / LICENSE.txt / scripts）
